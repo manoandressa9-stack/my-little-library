@@ -270,7 +270,7 @@ $('#mb').onclick=e=>{const g=k=>e.target.closest('['+k+']');let x;
  if(x=g('data-dd')){const T=SEL?LY.sh[SEL[0]]:LY.sh[0];T.it.push({k:'d',t:x.dataset.dd,x:.5,y:100,r:0,s:1});SEL=[LY.sh.indexOf(T),T.it.length-1];sv();cm();return render()}
  if(x=g('data-pk')){PK.tg(x.dataset.pk);return x.classList.toggle('on')}
  if(g('data-ok')){if(PKB)return fopen(PKB);cm();return render()}
- if(x=g('data-r')){cm();return read(x.dataset.r)}
+ if((x=g('data-r'))&&!g('data-ed')&&!g('data-xr')){cm();return read(x.dataset.r)}
  if(x=g('data-ed')){cm();return edit(x.dataset.ed)}
  if(x=g('data-xr')){const f=cf();f.bk=f.bk.filter(i=>i!=x.dataset.xr);sv();return fopen(OF)}
  if(g('data-addf')){const f=cf();return pick('Livros da pasta',{on:b=>f.bk.includes(b.id),tg:id=>{if(f.bk.includes(id))f.bk=f.bk.filter(i=>i!=id);else{LY.fo.forEach(o=>o.bk=o.bk.filter(i=>i!=id));f.bk.push(id)}sv()}},OF)}
